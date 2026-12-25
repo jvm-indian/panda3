@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #efece6;
+  --ink: #141414;
+  --dim: rgba(20, 20, 20, 0.52);
+  --faint: rgba(20, 20, 20, 0.14);
+  --grid: rgba(20, 20, 20, 0.09);
+  --col: 17%;
+  --paper-soft: rgba(239, 236, 230, 0.88);
+  --grad: conic-gradient(
+    from 200deg,
+    #ffb347,
+    #ff8a3d 18%,
+    #ff5a5f 34%,
+    #ff3d8b 50%,
+    #ff5a5f 66%,
+    #ff8a3d 82%,
+    #ffb347
+  );
+  --grad-linear-a: linear-gradient(125deg, #ff8a3d 0%, #ff5a5f 48%, #ff3d8b 100%);
+  --grad-linear-b: linear-gradient(125deg, #ffb347 0%, #ff8a3d 42%, #ff5a5f 72%, #ff3d8b 100%);
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  ::selection {
+    background: #141414;
+    color: #efece6;
+  }
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Fixed architectural vertical grid guides */
+.grid-guide-line {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--grid);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Clipped top-left gradient accent border for primary nav action */
+.launch-btn {
+  position: relative;
+  border: 1px solid rgba(20, 20, 20, 0.24);
+  background: rgba(239, 236, 230, 0.9);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.launch-btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  background: var(--grad-linear-a);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  clip-path: polygon(0 0, 58% 0, 58% 28%, 12% 28%, 12% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.launch-btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+/* Gradient-outlined display boxes (no fill) */
+.display-outline-a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.04em 0.22em 0.08em;
+  line-height: 0.96;
+  background: transparent;
+  isolation: isolate;
+}
+
+.display-outline-a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  background: var(--grad-linear-a);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Inner SVG stroke helper for exact 45-degree chamfered outline */
+.chamfer-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05em 0.26em 0.1em 0.22em;
+  line-height: 0.95;
+}
+
+.display-outline-b {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.04em 0.24em 0.09em;
+  line-height: 0.96;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    var(--grad-linear-b) border-box;
+}
+
+/* Corner brackets sitting just outside framed elements */
+.corner-brackets {
+  position: relative;
+}
+
+.corner-bracket {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  border-color: var(--ink);
+}
+
+.corner-bracket-tl {
+  top: -5px;
+  left: -5px;
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--ink);
+  border-top-left-radius: 2px;
+}
+
+.corner-bracket-tr {
+  top: -5px;
+  right: -5px;
+  border-top: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  border-top-right-radius: 2px;
+}
+
+.corner-bracket-bl {
+  bottom: -5px;
+  left: -5px;
+  border-bottom: 1px solid var(--ink);
+  border-left: 1px solid var(--ink);
+  border-bottom-left-radius: 2px;
+}
+
+.corner-bracket-br {
+  bottom: -5px;
+  right: -5px;
+  border-bottom: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  border-bottom-right-radius: 2px;
+}
+
+/* Blinking prompt block caret */
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.block-caret {
+  display: inline-block;
+  width: 6px;
+  height: 11px;
+  background-color: var(--ink);
+  margin-left: 3px;
+  vertical-align: middle;
+  animation: caretBlink 1s steps(1) infinite;
+}
+
+/* Subtle bobbing scroll arrow */
+@keyframes arrowBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+.scroll-bob {
+  animation: arrowBob 2s ease-in-out infinite;
+}
+
+/* Reveal animation */
+.rv {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.rv.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rv-d1 { transition-delay: 0.08s; }
+.rv-d2 { transition-delay: 0.16s; }
+.rv-d3 { transition-delay: 0.24s; }
+.rv-d4 { transition-delay: 0.32s; }
+
+/* Swap fade transition for projects */
+.swap-out {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.swap-in {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .scroll-bob,
+  .block-caret {
+    animation: none;
+  }
+}
+
+/* Solid paper backing on small screens so robot never compromises text readability */
+@media (max-width: 900px) {
+  .mobile-paper-back {
+    background-color: rgba(239, 236, 230, 0.92);
+    padding: 0.25em 0.45em;
+  }
+}
+
+/* Zero scrollbar clutter for carousel strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
